@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Draft search and social metadata and export the HTML tags.">
+  <title>Search Preview Studio</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="frame bar-content">
+      <a class="brand" href="./"><span class="mark" aria-hidden="true">S</span> Search Preview Studio</a>
+      <button class="button secondary" id="example" type="button">Load example</button>
+    </div>
+  </header>
+  <main class="frame">
+    <div class="intro">
+      <h1>Preview your page metadata</h1>
+      <p>Draft a search snippet, check the social card, and export the HTML for your page.</p>
+    </div>
+    <div class="workspace">
+      <section class="panel" aria-labelledby="editor-title">
+        <h2 id="editor-title">Page metadata</h2>
+        <form id="editor" autocomplete="off">
+          <div class="field">
+            <div class="label-row"><label for="page-title">Page title</label><span id="title-count" class="count">0 characters</span></div>
+            <input id="page-title" type="text" placeholder="Web design for small businesses" maxlength="180" aria-describedby="title-count">
+          </div>
+          <div class="field">
+            <div class="label-row"><label for="description">Meta description</label><span id="description-count" class="count">0 characters</span></div>
+            <textarea id="description" rows="3" placeholder="Describe what visitors will find on the page." maxlength="480" aria-describedby="description-count"></textarea>
+          </div>
+          <div class="field">
+            <label for="canonical">Canonical URL</label>
+            <input id="canonical" type="url" placeholder="https://example.com/services" aria-describedby="canonical-hint">
+            <p class="hint" id="canonical-hint">Use the full URL of the preferred page.</p>
+          </div>
+          <div class="field">
+            <label for="social-image">Social image URL <span class="optional">(optional)</span></label>
+            <input id="social-image" type="url" placeholder="https://example.com/cover.jpg" aria-describedby="image-hint">
+            <p class="hint" id="image-hint">The URL appears in the exported Open Graph tags.</p>
+          </div>
+        </form>
+      </section>
+      <section class="panel preview" aria-labelledby="preview-title">
+        <div class="panel-heading">
+          <h2 id="preview-title">Preview</h2>
+          <div class="segmented" role="group" aria-label="Preview type">
+            <button type="button" aria-pressed="true" data-mode="search" aria-controls="search-preview">Search</button>
+            <button type="button" aria-pressed="false" data-mode="social" aria-controls="social-preview">Social</button>
+          </div>
+        </div>
+        <div class="preview-stage">
+          <article id="search-preview" class="search-card" aria-label="Search result">
+            <div class="source-row">
+              <span id="site-mark" class="site-mark" aria-hidden="true">E</span>
+              <div class="source-copy">
+                <p id="search-domain">example.com</p>
+                <p id="search-path" class="source-path">https://example.com</p>
+              </div>
+            </div>
+            <h3 id="search-title">Your page title</h3>
+            <p id="search-description" class="snippet">Your meta description will appear here.</p>
+          </article>
+          <article id="social-preview" class="social-card" aria-label="Social card" hidden>
+            <div class="social-cover">
+              <span id="social-mark" aria-hidden="true">E</span>
+              <p id="social-image-state">Social image placeholder</p>
+            </div>
+            <div class="social-copy">
+              <p id="social-domain" class="social-domain">example.com</p>
+              <h3 id="social-title">Your page title</h3>
+              <p id="social-description" class="snippet">Your meta description will appear here.</p>
+            </div>
+          </article>
+        </div>
+        <p class="hint preview-note">Search engines and social platforms can rewrite or crop snippets.</p>
+      </section>
+    </div>
+    <section class="panel export" aria-labelledby="export-title">
+      <div class="panel-heading">
+        <h2 id="export-title">Export HTML tags</h2>
+        <div class="actions">
+          <button class="button secondary" id="download" type="button" disabled>Download HTML</button>
+          <button class="button primary" id="copy" type="button" disabled>Copy tags</button>
+        </div>
+      </div>
+      <textarea id="tags" rows="8" readonly aria-label="Generated HTML tags" spellcheck="false" placeholder="Your generated tags will appear here."></textarea>
+      <p id="export-status" class="hint status" role="status"></p>
+    </section>
+  </main>
+</body>
+</html>
